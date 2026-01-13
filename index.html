@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Программы для Windows</title>
+    <style>
+        /* CSS для Windows сайта с синей палитрой */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #f0f0f0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #001f3f 0%, #003366 50%, #001f3f 100%);
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(0, 40, 85, 0.9);
+    border-radius: 12px;
+    padding: 30px;
+    border: 1px solid rgba(0, 120, 215, 0.3);
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(0, 120, 215, 0.1) inset;
+}
+
+h1 {
+    color: #4fc3f7;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(0, 120, 215, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Эмодзи окна в заголовке */
+h1::before {
+    content: '🪟';
+    font-size: 2.8rem;
+    margin-right: 10px;
+}
+
+h2, h3 {
+    color: #81d4fa;
+    margin: 1.5rem 0 1rem 0;
+    padding-left: 10px;
+    border-left: 4px solid #0078d7;
+}
+
+h2 {
+    font-size: 1.8rem;
+    background: rgba(0, 120, 215, 0.1);
+    padding: 8px 12px;
+    border-radius: 0 5px 5px 0;
+}
+
+/* Эмодзи для заголовков секций */
+.section-block:nth-child(3) h2::before { /* Java */
+    content: '☕ ';
+}
+
+.section-block:nth-child(4) h2::before { /* Программирование */
+    content: '💻 ';
+}
+
+.section-block:nth-child(5) h2::before { /* Базовые программы */
+    content: '🌟 ';
+}
+
+.section-block:nth-child(6) h2::before { /* Дополнительные программы */
+    content: '📦 ';
+}
+
+.section-block:nth-child(7) h2::before { /* Прошивка смартфонов */
+    content: '📱 ';
+}
+
+.section-block:nth-child(8) h2::before { /* Internet Download Manager */
+    content: '🚀 ';
+}
+
+.section-block:nth-child(9) h2::before { /* Видео */
+    content: '🎬 ';
+}
+
+p {
+    margin-bottom: 1rem;
+    color: #e6e6e6;
+    line-height: 1.7;
+}
+
+pre, code {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(0, 120, 215, 0.4);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    color: #4fc3f7;
+    display: block;
+    margin: 12px 0;
+    overflow-x: auto;
+}
+
+/* ОСНОВНОЙ СТИЛЬ ДЛЯ ВСЕХ КНОПОК-ССЫЛОК */
+.windows-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #0078d7, #005a9e);
+    border: 2px solid rgba(79, 195, 247, 0.3);
+    border-radius: 8px;
+    padding: 12px 24px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    margin: 8px;
+    box-shadow: 0 4px 15px rgba(0, 120, 215, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.windows-btn:hover {
+    background: linear-gradient(135deg, #4fc3f7, #0078d7);
+    border-color: rgba(129, 212, 250, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 195, 247, 0.4);
+}
+
+.windows-btn:active {
+    transform: translateY(0);
+}
+
+/* Иконки для кнопок */
+.windows-btn::before {
+    content: '⬇️';
+    font-size: 1.2rem;
+}
+
+/* Разные иконки для разных типов файлов */
+.windows-btn[href*=".exe"]::before,
+.windows-btn[href*=".msi"]::before {
+    content: '🪟';
+}
+
+.windows-btn[href*=".rar"]::before,
+.windows-btn[href*=".zip"]::before {
+    content: '🗜️';
+}
+
+.windows-btn[href*=".webm"]::before,
+.windows-btn[href*=".mp4"]::before,
+.windows-btn[href*=".apk"]::before {
+    content: '🎬';
+}
+
+.windows-btn[href*="java"]::before,
+.windows-btn[href*="jdk"]::before,
+.windows-btn[href*="jre"]::before {
+    content: '☕';
+}
+
+.windows-btn[href*="python"]::before {
+    content: '🐍';
+}
+
+.windows-btn[href*="vscode"]::before,
+.windows-btn[href*="visual"]::before {
+    content: '💻';
+}
+
+.windows-btn[href*="chrome"]::before,
+.windows-btn[href*="firefox"]::before,
+.windows-btn[href*="браузер"]::before,
+.windows-btn[href*="browser"]::before {
+    content: '🌐'; /* Изменено с 🦊 на 🌐 */
+}
+
+.windows-btn[href*="telegram"]::before {
+    content: '✈️';
+}
+
+.windows-btn[href*="discord"]::before {
+    content: '💬';
+}
+
+.windows-btn[href*="yandex"]::before,
+.windows-btn[href*="music"]::before {
+    content: '🎵';
+}
+
+.windows-btn[href*="7-zip"]::before,
+.windows-btn[href*="7z"]::before {
+    content: '📦';
+}
+
+.windows-btn[href*="odin"]::before {
+    content: '📱';
+}
+
+.windows-btn[href*="samsung"]::before,
+.windows-btn[href*="switch"]::before {
+    content: '📲';
+}
+
+.windows-btn[href*="xiaomi"]::before,
+.windows-btn[href*="mi "]:before {
+    content: '📱';
+}
+
+.windows-btn[href*="firmware"]::before,
+.windows-btn[href*="прошивк"]::before {
+    content: '⚡';
+}
+
+.windows-btn[href*="idm"]::before,
+.windows-btn[href*="download"]::before {
+    content: '🚀';
+}
+
+/* Особый стиль для инструкций */
+.tutorial-btn {
+    background: linear-gradient(135deg, #4fc3f7, #29b6f6);
+    border-color: rgba(129, 212, 250, 0.4);
+}
+
+.tutorial-btn::before {
+    content: '📖';
+}
+
+/* Особый стиль для архивов */
+.archive-btn {
+    background: linear-gradient(135deg, #29b6f6, #0288d1);
+    border-color: rgba(79, 195, 247, 0.4);
+}
+
+/* Особый стиль для видео */
+.video-btn {
+    background: linear-gradient(135deg, #ff4081, #f50057);
+    border-color: rgba(255, 64, 129, 0.4);
+}
+
+.video-btn::before {
+    content: '🎥';
+}
+
+/* Группы кнопок */
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+    padding: 25px;
+    background: rgba(0, 60, 120, 0.3);
+    border-radius: 12px;
+    border: 1px solid rgba(0, 120, 215, 0.2);
+}
+
+/* Секции */
+.section-block {
+    margin: 30px 0;
+    padding: 25px;
+    background: rgba(0, 60, 120, 0.2);
+    border-radius: 10px;
+    border-left: 5px solid #0078d7;
+}
+
+/* Предупреждающий блок */
+.warning-block {
+    background: linear-gradient(135deg, 
+        rgba(255, 64, 129, 0.1), 
+        rgba(244, 67, 54, 0.15));
+    border-left: 5px solid #f44336;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 0 10px 10px 0;
+}
+
+.warning-block h3 {
+    color: #ff5252;
+    border-left: none;
+}
+
+.warning-block h3::before {
+    content: '⚠️';
+    margin-right: 10px;
+}
+
+/* Блок с примечанием */
+.note-block {
+    background: rgba(0, 120, 215, 0.1);
+    border-left: 4px solid #4fc3f7;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+}
+
+/* Инструкции */
+.instruction-block {
+    background: rgba(41, 182, 246, 0.1);
+    border-left: 4px solid #29b6f6;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+}
+
+.instruction-block h3::before {
+    content: '📖';
+    margin-right: 10px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    h1::before {
+        font-size: 2.2rem;
+        margin-right: 0;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .windows-btn {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+        margin: 6px;
+    }
+    
+    .btn-group {
+        gap: 12px;
+        padding: 20px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Программы для Windows</h1> <!-- Эмодзи окна теперь в CSS -->
+        
+        <div class="warning-block">
+            <p><strong>Вы спросите в чем суть этого файла? А я сам не ебу нахуя я сделал это</strong></p>
+        </div>
+        
+        <!-- Java -->
+        <div class="section-block" id="java-section">
+            <h2>Java</h2>
+            <div class="btn-group">
+                <a href="https://javadl.oracle.com/webapps/download/AutoDL?BundleId=252627_99a6cb9582554a09bd4ac60f73f9b8e6" 
+                   class="windows-btn">
+                    JRE (обычная Java)
+                </a>
+                <a href="https://download.oracle.com/java/25/latest/jdk-25_windows-x64_bin.exe" 
+                   class="windows-btn">
+                    JDK 25 (Java для программирования)
+                </a>
+            </div>
+        </div>
+        
+        <!-- Программирование -->
+        <div class="section-block" id="programming-section">
+            <h2>Программирование</h2>
+            <div class="btn-group">
+                <a href="https://www.python.org/ftp/python/3.14.2/python-3.14.2-amd64.exe" 
+                   class="windows-btn">
+                    Python 3.14.2
+                </a>
+                <a href="https://vscode.download.prss.microsoft.com/dbazure/download/stable/94e8ae2b28cb5cc932b86e1070569c4463565c37/VSCodeUserSetup-x64-1.108.0.exe" 
+                   class="windows-btn">
+                    Visual Studio Code
+                </a>
+            </div>
+        </div>
+        
+        <!-- Базовые программы -->
+        <div class="section-block" id="basic-section">
+            <h2>Базовые программы</h2>
+            <div class="btn-group">
+                <a href="https://dl.google.com/tag/s/appguid%3D%7B8A69D345-D564-463C-AFF1-A69D9E530F96%7D%26iid%3D%7BDF9EBEA6-0DC3-75ED-AD69-9593472F6CD6%7D%26lang%3Dru%26browser%3D4%26usagestats%3D1%26appname%3DGoogle%2520Chrome%26needsadmin%3Dprefers%26ap%3Dx64-statsdef_1%26installdataindex%3Dempty/update2/installers/ChromeSetup.exe" 
+                   class="windows-btn">
+                    Google Chrome
+                </a>
+                <a href="https://cdn.stubdownloader.services.mozilla.com/builds/firefox-stub/ru/win/663dfeb29b78cf6634caa839db9ff57e3af75f070ab3965453b22bfbf7703b63/Firefox%20Installer.exe" 
+                   class="windows-btn">
+                    Firefox
+                </a>
+                <a href="https://cdn.stubdownloader.services.mozilla.com/builds/firefox-esr115-latest-ssl/ru/win64/912ed44519c8ad21b0bff4a5788e4e0813576cd874e2c6624c63a54ac80fc427/Firefox%20Setup%20115.31.0esr.exe" 
+                   class="windows-btn">
+                    Firefox ESR 115
+                </a>
+                <a href="https://td.telegram.org/tx64/tsetup-x64.6.4.1.exe" 
+                   class="windows-btn">
+                    Telegram
+                </a>
+                <a href="https://ext-cloudcdn-rukzn01mts-02.cdn.yandex.net/cdnrlewz6rjbci5tvfug/stable/Yandex_Music_x64_5.82.0.exe?lid=1641" 
+                   class="windows-btn">
+                    Яндекс Музыка
+                </a>
+                <a href="https://stable.dl2.discordapp.net/distro/app/stable/win/x64/1.0.9219/DiscordSetup.exe" 
+                   class="windows-btn">
+                    Discord
+                </a>
+                <a href="https://release-assets.githubusercontent.com/github-production-release-asset/466446150/d9c834c2-819e-4343-9cd4-1ea61004285c?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-01-10T16%3A39%3A18Z&rscd=attachment%3B+filename%3D7z2501-x64.exe&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-01-10T15%3A38%3A41Z&ske=2026-01-10T16%3A39%3A18Z&sks=b&skv=2018-11-09&sig=cS9%2F51rFvf1qGABb7X9hBKTKMMpOR%2BBNNru6u6lHEes%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc2ODA2MDkwNSwibmJmIjoxNzY4MDYwNjA1LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.rLecT0ZTF5C2JGmQFLsf1kAbK9vy6d8UOO0gRuJDeRA&response-content-disposition=attachment%3B%20filename%3D7z2501-x64.exe&response-content-type=application%2Foctet-stream" 
+                   class="windows-btn">
+                    7-Zip Архиватор
+                </a>
+            </div>
+        </div>
+        
+        <!-- Дополнительные программы -->
+        <div class="section-block" id="additional-section">
+            <h2>Дополнительные программы</h2>
+            <div class="btn-group">
+                <a href="https://github.com/Flowseal/zapret-discord-youtube/releases/download/1.9.3/zapret-discord-youtube-1.9.3.rar" 
+                   class="windows-btn archive-btn">
+                    Zapret-discord-youtube (.rar)
+                </a>
+            </div>
+        </div>
+        
+        <!-- Прошивка смартфонов -->
+        <div class="section-block" id="firmware-section">
+            <h2>Прошивка смартфонов</h2>
+            
+            <div class="btn-group">
+                <h3>Samsung</h3>
+                <a href="https://cs13c5d.4pda.ws/18739867/Odin3_v3.14.4.zip?s=00bba04d52d1604d69627852000000006d68623cdd7a8797510838dd9ef395c1" 
+                   class="windows-btn archive-btn">
+                    Odin 3.14.4 (.zip)
+                </a>
+                <a href="https://apps.microsoft.com/detail/9nh4f7j77cpd?hl=ru-RU&gl=GB" 
+                   class="windows-btn">
+                    Smart Switch (Microsoft Store)
+                </a>
+                <a href="https://cs13c5d.4pda.ws/29750314/Frija_v2.0.23364.3.zip?s=00bba04d52d1604d69627a120000000038af40af20ed316e26349dac4c5e9289" 
+                   class="windows-btn archive-btn">
+                    Frija 2.0.23364.3 (.zip)
+                </a>
+            </div>
+            
+            <div class="btn-group">
+                <h3>Xiaomi</h3>
+                <a href="https://miuirom.xiaomi.com/rom/u1106245679/7.6.727.43/miflash_unlock_en_7.6.727.43.zip" 
+                   class="windows-btn archive-btn">
+                    Mi Unlock 7.6.727.43 (.zip)
+                </a>
+                <a href="https://miflashpro.com/wp-content/uploads/MiFlash_Pro_v7.3.706.21_EN_Setup.zip" 
+                   class="windows-btn archive-btn">
+                    Mi Flash Pro 7.3.706.21 (.zip)
+                </a>
+            </div>
+        </div>
+        
+        <!-- Internet Download Manager -->
+        <div class="section-block" id="idm-section">
+            <h2>Internet Download Manager</h2>
+            <div class="btn-group">
+                <a href="https://s2.fixti.ru/files/load1/066/internet_download_manager_6.42.58.rar" 
+                   class="windows-btn archive-btn">
+                    IDM 6.42.58 (Активированный, .rar)
+                </a>
+            </div>
+            
+            <div class="instruction-block">
+                <h3>Инструкция по установке IDM:</h3>
+                <p>1. Распакуйте <a href="https://s2.fixti.ru/files/load1/066/internet_download_manager_6.42.58.rar" 
+                   class="windows-btn tutorial-btn">архив</a></p>
+                <p>2. Запустите <strong>Silent Update</strong> от имени администратора</p>
+                <p>3. Откройте <strong>Internet Download Manager 6.42.58</strong></p>
+                <p>4. Нажимайте "Далее" → "Далее" → "Далее"</p>
+                <p>5. Всё готово!</p>
+            </div>
+        </div>
+        
+        <!-- Видео -->
+        <div class="section-block" id="video-section">
+            <h2>Helper</h2>
+            <div class="btn-group">
+                <a href="https://LinuxHelp-er.vercel.app" 
+                   class="windows-btn video-btn">
+                    Linux Helper
+                </a>
+            </div>
+            <p class="note-block">Тот же самый сайт но для Linux дистрибутивов</p>
+        </div>
+        
+        <!-- Важное предупреждение -->
+        <div class="warning-block">
+            <h3>ВНИМАНИЕ!</h3>
+            <p>Все кликабельные ссылки ведут на прямое скачивание файла.</p>
+            <p><strong>Я не несу ответственности за ваше устройство!</strong></p>
+            <p>Вы всё делаете на свой страх и риск.</p>
+            <p><em>Вы задержаны по статье 105 УК РФ, а также вы имеете право хранить молчание и на адвоката, всё что вы скажете может быть использовано против вас.</em></p>
+        </div>
+        
+    </div>
+    
+    <script>
+        // Автоматически добавляем класс windows-btn ко всем ссылкам
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a');
+            links.forEach(link => {
+                if (!link.classList.contains('windows-btn') && 
+                    !link.classList.contains('archive-btn') &&
+                    !link.classList.contains('video-btn') &&
+                    !link.classList.contains('tutorial-btn')) {
+                    link.classList.add('windows-btn');
+                }
+            });
+            
+            // Автоматически определяем тип файла и добавляем соответствующий класс
+            links.forEach(link => {
+                const href = link.href.toLowerCase();
+                const text = link.textContent.toLowerCase();
+                
+                if (href.includes('.rar') || href.includes('.zip') || text.includes('.rar') || text.includes('.zip')) {
+                    link.classList.add('archive-btn');
+                }
+                if (href.includes('.webm') || href.includes('.mp4') || href.includes('видео') || text.includes('видео')) {
+                    link.classList.add('video-btn');
+                }
+                if (text.includes('инструкция') || text.includes('тутор') || text.includes('установк')) {
+                    link.classList.add('tutorial-btn');
+                }
+            });
+            
+            // Обновляем иконки браузеров
+            const browserLinks = document.querySelectorAll('.windows-btn[href*="chrome"], .windows-btn[href*="firefox"]');
+            browserLinks.forEach(link => {
+                // Убираем возможные старые классы
+                link.classList.remove('firefox-icon');
+                // Иконка уже установлена через CSS
+            });
+        });
+    </script>
+</body>
+</html>
